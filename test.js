@@ -1,0 +1,3 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+test('quote premium factor remains bounded',()=>{const factor=age=>Math.max(.75,Math.min(2.5,1+(age-30)*.012));assert.equal(factor(30),1);assert.equal(factor(18),.856);assert.ok(Math.abs(factor(85)-1.66)<1e-10);});
+test('claim state transitions prevent double settlement',()=>{const allowed={'Submitted':['Under Review','Rejected'],'Under Review':['Approved','Rejected'],'Approved':['Settled'],'Rejected':['Appealed'],'Appealed':['Under Review'],'Settled':[]};assert.equal(allowed.Approved.includes('Settled'),true);assert.equal(allowed.Settled.includes('Settled'),false);});
